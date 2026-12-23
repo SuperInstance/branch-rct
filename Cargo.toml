@@ -7,6 +7,8 @@ license = "MIT"
 repository = "https://github.com/SuperInstance/branch-rct"
 keywords = ["randomized-controlled-trial", "branch-experiment", "stratified-analysis", "fisher-exact", "mantel-haenszel"]
 categories = ["science", "mathematics"]
+documentation = "https://docs.rs/branch-rct"
+readme = "README.md"
 
 [dependencies]
 thiserror = "1"

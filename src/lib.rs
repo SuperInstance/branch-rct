@@ -28,6 +28,22 @@
 //!
 //! Systems plug in through [`BranchableSystem`]; statistics are pure
 //! functions on [`StratumTable`]s and compose with any experiment shape.
+//!
+//! # Example
+//!
+//! Reproduce the exp10a Fisher test on the published table
+//! (bit 1: 1/67 collapses; bit 0: 7/61 collapses):
+//!
+//! ```
+//! use branch_rct::{fisher_exact_two_sided, StratumTable, mantel_haenszel};
+//!
+//! let p = fisher_exact_two_sided(1, 66, 7, 54);
+//! assert!((p - 0.027).abs() < 0.001);
+//!
+//! let t = StratumTable { a: 1, b: 66, c: 7, d: 54 };
+//! let or = mantel_haenszel(&[t]).unwrap();
+//! assert!(or < 0.2);                    // accelerating-arm quenches fail ~8× more
+//! ```
 
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
